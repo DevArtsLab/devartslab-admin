@@ -4,7 +4,20 @@ import type { CSSProperties } from 'react'
 import { useState } from 'react'
 
 import type { Column, ColumnDef, SortingState } from '@tanstack/react-table'
-import { flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table'
+import {
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createSortedRowModel,
+  flexRender,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
+  tableFeatures,
+  useTable
+} from '@tanstack/react-table'
 
 import { ArrowLeftFromLineIcon, ArrowRightFromLineIcon, EllipsisIcon, PinOffIcon } from 'lucide-react'
 
@@ -22,18 +35,32 @@ export type Product = {
   discontinued: 'no' | 'yes'
 }
 
-const getPinningStyles = (column: Column<Product>): CSSProperties => {
+const features = tableFeatures({
+  columnOrderingFeature,
+  columnPinningFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    text: sortFn_text
+  }
+})
+
+const getPinningStyles = (column: Column<typeof features, Product>): CSSProperties => {
   const isPinned = column.getIsPinned()
 
   return {
-    left: isPinned === 'left' ? `${column.getStart('left')}px` : undefined,
-    right: isPinned === 'right' ? `${column.getAfter('right')}px` : undefined,
+    insetInlineStart: isPinned === 'start' ? `${column.getStart('start')}px` : undefined,
+    insetInlineEnd: isPinned === 'end' ? `${column.getAfter('end')}px` : undefined,
     position: isPinned ? 'sticky' : 'relative',
     zIndex: isPinned ? 1 : 0
   }
 }
 
-export const columns: ColumnDef<Product>[] = [
+export const columns: ColumnDef<typeof features, Product>[] = [
   {
     header: 'Product Name',
     accessorKey: 'productName',
@@ -79,11 +106,10 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
   const [sorting, setSorting] = useState<SortingState>([])
 
   // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     onSortingChange: setSorting,
     state: {
       sorting
@@ -101,17 +127,17 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                 {headerGroup.headers.map(header => {
                   const { column } = header
                   const isPinned = column.getIsPinned()
-                  const isLastLeftPinned = isPinned === 'left' && column.getIsLastColumn('left')
-                  const isFirstRightPinned = isPinned === 'right' && column.getIsFirstColumn('right')
+                  const isLastStartPinned = isPinned === 'start' && column.getIsLastColumn('start')
+                  const isFirstEndPinned = isPinned === 'end' && column.getIsFirstColumn('end')
 
                   return (
                     <TableHead
                       key={header.id}
-                      className='data-pinned:bg-muted/90 relative h-10 truncate data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=left]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=right]:last-child_div.cursor-col-resize:last-child]:opacity-0'
+                      className='data-pinned:bg-muted/90 relative h-10 truncate data-pinned:backdrop-blur-xs [&:not([data-pinned]):has(+[data-pinned])_div.cursor-col-resize:last-child]:opacity-0 [&[data-last-col=start]_div.cursor-col-resize:last-child]:opacity-0 [&[data-pinned=end]:last-child_div.cursor-col-resize:last-child]:opacity-0'
                       colSpan={header.colSpan}
                       style={{ ...getPinningStyles(column) }}
                       data-pinned={isPinned || undefined}
-                      data-last-col={isLastLeftPinned ? 'left' : isFirstRightPinned ? 'right' : undefined}
+                      data-last-col={isLastStartPinned ? 'start' : isFirstEndPinned ? 'end' : undefined}
                     >
                       <div className='flex items-center justify-between gap-2'>
                         <span className='truncate'>
@@ -135,25 +161,25 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                             </Button>
                           ) : (
                             <DropdownMenu>
-                              <DropdownMenuTrigger
-                                asChild
-                              ><Button
-                                    size='icon'
-                                    variant='ghost'
-                                    className='-mr-1 size-7'
-                                    aria-label={`Pin options for ${header.column.columnDef.header as string} column`}
-                                    title={`Pin options for ${header.column.columnDef.header as string} column`}
-                                  >
-                                    <EllipsisIcon className='opacity-60' aria-hidden='true' />
-                                  </Button></DropdownMenuTrigger>
+                              <DropdownMenuTrigger asChild>
+                                <Button
+                                  size='icon'
+                                  variant='ghost'
+                                  className='-mr-1 size-7'
+                                  aria-label={`Pin options for ${header.column.columnDef.header as string} column`}
+                                  title={`Pin options for ${header.column.columnDef.header as string} column`}
+                                >
+                                  <EllipsisIcon className='opacity-60' aria-hidden='true' />
+                                </Button>
+                              </DropdownMenuTrigger>
                               <DropdownMenuContent align='end' className='w-35'>
-                                <DropdownMenuItem onClick={() => header.column.pin('left')}>
+                                <DropdownMenuItem onClick={() => header.column.pin('start')}>
                                   <ArrowLeftFromLineIcon size={16} className='opacity-60' aria-hidden='true' />
-                                  Stick to left
+                                  Stick to start
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => header.column.pin('right')}>
+                                <DropdownMenuItem onClick={() => header.column.pin('end')}>
                                   <ArrowRightFromLineIcon size={16} className='opacity-60' aria-hidden='true' />
-                                  Stick to right
+                                  Stick to end
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -172,8 +198,8 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                   {row.getVisibleCells().map(cell => {
                     const { column } = cell
                     const isPinned = column.getIsPinned()
-                    const isLastLeftPinned = isPinned === 'left' && column.getIsLastColumn('left')
-                    const isFirstRightPinned = isPinned === 'right' && column.getIsFirstColumn('right')
+                    const isLastStartPinned = isPinned === 'start' && column.getIsLastColumn('start')
+                    const isFirstEndPinned = isPinned === 'end' && column.getIsFirstColumn('end')
 
                     return (
                       <TableCell
@@ -181,7 +207,7 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                         className='data-pinned:bg-background/90 truncate data-pinned:backdrop-blur-xs'
                         style={{ ...getPinningStyles(column) }}
                         data-pinned={isPinned || undefined}
-                        data-last-col={isLastLeftPinned ? 'left' : isFirstRightPinned ? 'right' : undefined}
+                        data-last-col={isLastStartPinned ? 'start' : isFirstEndPinned ? 'end' : undefined}
                       >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>

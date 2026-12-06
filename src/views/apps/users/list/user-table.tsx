@@ -2,7 +2,7 @@
 
 // Third-party Imports
 import type { SortingState, Updater } from '@tanstack/react-table'
-import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table'
+import { flexRender, useTable } from '@tanstack/react-table'
 import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
 
 // Type Imports
@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 
 // Util Imports
 import { cn } from '@/lib/utils'
-import { userTableColumns } from './user-table-columns'
+import { userTableColumns, userTableFeatures } from './user-table-columns'
 
 export interface UserTableProps {
   paginatedUsers: AppUser[]
@@ -41,14 +41,14 @@ export function UserTable({ paginatedUsers, totalPages, sorting, onSortingChange
   }
 
   // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features: userTableFeatures,
     data: paginatedUsers,
     columns: userTableColumns,
     manualPagination: true,
     manualFiltering: true,
     manualSorting: true,
     pageCount: totalPages,
-    getCoreRowModel: getCoreRowModel(),
     getRowId: row => row.id,
     enableRowSelection: false,
     enableSortingRemoval: false,
