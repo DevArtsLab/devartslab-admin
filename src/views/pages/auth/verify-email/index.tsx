@@ -33,9 +33,9 @@ const VerifyEmail = () => {
 
         <CardContent className='px-6'>
           <div className='space-y-4'>
-            <Button className='w-full' render={<Link href='#' />} nativeButton={false}>
+            <Button className='w-full' asChild><Link href='#' >
               Skip for now
-            </Button>
+            </Link></Button>
 
             <p className='text-muted-foreground text-center text-base'>
               Didn&apos;t get the mail?{' '}

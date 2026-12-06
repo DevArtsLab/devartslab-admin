@@ -46,8 +46,7 @@ export const columns: ColumnDef<Item>[] = [
     id: 'select',
     header: ({ table }) => (
       <Checkbox
-        checked={table.getIsAllPageRowsSelected()}
-        indeterminate={table.getIsSomePageRowsSelected()}
+        checked={table.getIsSomePageRowsSelected() ? "indeterminate" : table.getIsAllPageRowsSelected()}
         onCheckedChange={value => table.toggleAllPageRowsSelected(!!value)}
         aria-label='Select all'
       />
@@ -271,7 +270,6 @@ function Filter({ column }: { column: Column<Item, unknown> }) {
       <div className='*:not-first:mt-2'>
         <Label htmlFor={`${id}-select`}>{columnHeader}</Label>
         <Select
-          items={selectItems}
           value={columnFilterValue?.toString() ?? 'all'}
           onValueChange={value => {
             column.setFilterValue(value === 'all' ? undefined : value)

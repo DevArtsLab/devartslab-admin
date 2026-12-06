@@ -46,7 +46,7 @@ const BadgeAccordion = ({ data }: BadgeAccordionProps) => {
   }
 
   return (
-    <Accordion multiple className='-mt-4 mb-0 w-full' defaultValue={['item-1']}>
+    <Accordion type='multiple' className='-mt-4 mb-0 w-full' defaultValue={['item-1']}>
       {data.map((item, index) => {
         const badgeProps = getBadgeProps(item.type)
 

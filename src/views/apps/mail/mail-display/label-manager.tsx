@@ -20,13 +20,11 @@ export const LabelManager = ({ labels }: { labels: EmailLabel[] }) => {
   return (
     <Popover>
       <PopoverTrigger
-        render={
-          <Button variant='ghost' size='icon' title='Manage labels'>
+        asChild
+      ><Button variant='ghost' size='icon' title='Manage labels'>
             <Tag className='size-4' />
             <span className='sr-only'>Manage labels</span>
-          </Button>
-        }
-      />
+          </Button></PopoverTrigger>
       <PopoverContent align='start' className='flex w-40 flex-col gap-1 p-1'>
         {MAIL_LABEL_NAV_ITEMS.map(labelItem => {
           const labelStyle = MAIL_LABEL_STYLES.find(labelStyleItem => labelStyleItem.id === labelItem.id)

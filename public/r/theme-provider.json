@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-provider",
+  "type": "registry:component",
+  "title": "DevArts Lab theme provider + mode toggle + app config",
+  "description": "Lab-owned ThemeProvider (light/dark/system, shared localStorage key dal-theme-mode, toggles .dark on <html>), sun/moon ModeToggle button, and configs/themeConfig.ts app config. For SSR apps add the anti-flash inline script from the vinext blueprint layout.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "lib/theme.tsx",
+      "type": "registry:lib",
+      "target": "lib/theme.tsx",
+      "content": "\"use client\";\n\n// Lab-owned theme provider (replaces next-themes for SPA use).\n// API surface kept identical: theme / resolvedTheme / setTheme.\nimport { createContext, useContext, useEffect, useState, type ReactNode } from \"react\";\n\ntype Theme = \"light\" | \"dark\" | \"system\";\ntype Resolved = \"light\" | \"dark\";\n\nconst STORAGE_KEY = \"dal-theme-mode\";\n\nconst ThemeContext = createContext<{\n  theme: Theme;\n  resolvedTheme: Resolved;\n  setTheme: (t: Theme) => void;\n}>({ theme: \"system\", resolvedTheme: \"light\", setTheme: () => {} });\n\nfunction systemTheme(): Resolved {\n  return window.matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\";\n}\n\nexport function ThemeProvider({ children }: { children: ReactNode }) {\n  const [theme, setTheme] = useState<Theme>(() => {\n    const saved =\n      typeof window !== \"undefined\" ? localStorage.getItem(STORAGE_KEY) : null;\n    return saved === \"light\" || saved === \"dark\" || saved === \"system\"\n      ? saved\n      : \"system\";\n  });\n  const [system, setSystem] = useState<Resolved>(\"light\");\n\n  useEffect(() => {\n    setSystem(systemTheme());\n    const mq = window.matchMedia(\"(prefers-color-scheme: dark)\");\n    const onChange = (e: MediaQueryListEvent) =>\n      setSystem(e.matches ? \"dark\" : \"light\");\n    mq.addEventListener(\"change\", onChange);\n    return () => mq.removeEventListener(\"change\", onChange);\n  }, []);\n\n  const resolvedTheme = theme === \"system\" ? system : theme;\n\n  useEffect(() => {\n    document.documentElement.classList.toggle(\"dark\", resolvedTheme === \"dark\");\n    localStorage.setItem(STORAGE_KEY, theme);\n  }, [theme, resolvedTheme]);\n\n  return (\n    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>\n      {children}\n    </ThemeContext.Provider>\n  );\n}\n\nexport const useTheme = () => useContext(ThemeContext);\n"
+    },
+    {
+      "path": "components/layout/mode-toggle.tsx",
+      "type": "registry:component",
+      "target": "components/layout/mode-toggle.tsx",
+      "content": "'use client'\n\n// Third-party Imports\nimport { useTheme } from '@/lib/theme'\nimport { MoonStarIcon, SunIcon } from 'lucide-react'\n\n// Component Imports\nimport { Button } from '@/components/ui/button'\n\nconst ModeToggle = () => {\n  const { setTheme, resolvedTheme } = useTheme()\n\n  const handleModeChange = () => {\n    setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')\n  }\n\n  return (\n    <Button variant='ghost' size='icon' className='relative' onClick={handleModeChange}>\n      <MoonStarIcon className='scale-100 dark:scale-0' />\n      <SunIcon className='absolute scale-0 dark:scale-100' />\n      <span className='sr-only'>Toggle theme</span>\n    </Button>\n  )\n}\n\nexport default ModeToggle\n"
+    },
+    {
+      "path": "configs/themeConfig.ts",
+      "type": "registry:file",
+      "target": "configs/themeConfig.ts",
+      "content": "const themeConfig = {\n  templateName: \"Session Voice\",\n  homePageUrl: \"/\",\n} as const;\n\nexport default themeConfig;\n"
+    }
+  ]
+}

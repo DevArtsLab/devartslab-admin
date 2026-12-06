@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "devartslab",
+  "homepage": "https://devartslab.com",
+  "items": [
+    {
+      "name": "nova-theme",
+      "type": "registry:style",
+      "title": "DevArts Lab Nova theme (neutral)",
+      "description": "Lab standard theme tokens: neutral base color, Geist Variable font, radius 0.625rem. Requires these lines at the top of your tailwind css entry: @import \"@fontsource-variable/geist\"; @import \"tw-animate-css\"; @custom-variant dark (&:is(.dark *));"
+    },
+    {
+      "name": "theme-provider",
+      "type": "registry:component",
+      "title": "DevArts Lab theme provider + mode toggle + app config",
+      "description": "Lab-owned ThemeProvider (light/dark/system, shared localStorage key dal-theme-mode, toggles .dark on <html>), sun/moon ModeToggle button, and configs/themeConfig.ts app config. For SSR apps add the anti-flash inline script from the vinext blueprint layout."
+    }
+  ]
+}

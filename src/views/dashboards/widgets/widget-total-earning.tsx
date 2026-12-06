@@ -40,11 +40,11 @@ const TotalEarningCard = ({ earningData, title, earning, trend, percentage, comp
           <div className='text-lg font-semibold'>{title}</div>
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant='ghost' size='icon' className='text-muted-foreground size-6 rounded-full' />}
-            >
+              asChild
+            ><Button variant='ghost' size='icon' className='text-muted-foreground size-6 rounded-full' >
               <EllipsisVerticalIcon />
               <span className='sr-only'>Menu</span>
-            </DropdownMenuTrigger>
+            </Button></DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               <DropdownMenuGroup>
                 {listItems.map((item, index) => (

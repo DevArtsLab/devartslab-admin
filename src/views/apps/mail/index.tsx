@@ -157,9 +157,9 @@ const MailApp = () => {
                     />
                   </InputGroup>
                   <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant='outline' size='icon' className='shrink-0' />}>
+                    <DropdownMenuTrigger asChild><Button variant='outline' size='icon' className='shrink-0' >
                       <ArrowDownUpIcon className='size-4' />
-                    </DropdownMenuTrigger>
+                    </Button></DropdownMenuTrigger>
                     <DropdownMenuContent align='end'>
                       <DropdownMenuItem>Default order</DropdownMenuItem>
                       <DropdownMenuItem>Newest first</DropdownMenuItem>
@@ -243,9 +243,9 @@ const MailApp = () => {
                   />
                 </InputGroup>
                 <DropdownMenu>
-                  <DropdownMenuTrigger render={<Button variant='outline' size='icon' className='shrink-0' />}>
+                  <DropdownMenuTrigger asChild><Button variant='outline' size='icon' className='shrink-0' >
                     <ArrowDownUpIcon className='size-4' />
-                  </DropdownMenuTrigger>
+                  </Button></DropdownMenuTrigger>
                   <DropdownMenuContent align='end'>
                     <DropdownMenuItem>Default order</DropdownMenuItem>
                     <DropdownMenuItem>Newest first</DropdownMenuItem>

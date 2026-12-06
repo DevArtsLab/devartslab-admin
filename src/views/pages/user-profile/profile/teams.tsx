@@ -33,11 +33,11 @@ function Teams({ className }: TeamsProps) {
         <span className='text-lg font-medium'>Teams</span>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<Button variant='ghost' size='icon' className='text-muted-foreground size-6 rounded-full' />}
-          >
+            asChild
+          ><Button variant='ghost' size='icon' className='text-muted-foreground size-6 rounded-full' >
             <EllipsisVerticalIcon />
             <span className='sr-only'>Menu</span>
-          </DropdownMenuTrigger>
+          </Button></DropdownMenuTrigger>
           <DropdownMenuContent align='end' className='w-32'>
             <DropdownMenuGroup>
               {teamActions.map((item, index) => (

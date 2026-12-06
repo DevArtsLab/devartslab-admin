@@ -78,16 +78,14 @@ const WorkspaceName = () => {
             <Label htmlFor={id}>Timezone</Label>
             <Popover open={open} onOpenChange={setOpen}>
               <PopoverTrigger
-                render={
-                  <Button
+                asChild
+              ><Button
                     id={id}
                     variant='outline'
                     role='combobox'
                     aria-expanded={open}
                     className='w-full justify-between'
-                  />
-                }
-              >
+                  >
                 <span className={cn('truncate')}>
                   {value ? (
                     formattedTimezones.find(timezone => timezone.value === value)?.label
@@ -96,7 +94,7 @@ const WorkspaceName = () => {
                   )}
                 </span>
                 <ChevronsUpDownIcon className='text-muted-foreground/80 shrink-0' aria-hidden='true' />
-              </PopoverTrigger>
+              </Button></PopoverTrigger>
               <PopoverContent className='w-(--anchor-width) p-0'>
                 <Command>
                   <CommandInput placeholder='Search timezone' />

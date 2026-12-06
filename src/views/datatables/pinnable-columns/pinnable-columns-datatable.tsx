@@ -136,8 +136,8 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                           ) : (
                             <DropdownMenu>
                               <DropdownMenuTrigger
-                                render={
-                                  <Button
+                                asChild
+                              ><Button
                                     size='icon'
                                     variant='ghost'
                                     className='-mr-1 size-7'
@@ -145,9 +145,7 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                                     title={`Pin options for ${header.column.columnDef.header as string} column`}
                                   >
                                     <EllipsisIcon className='opacity-60' aria-hidden='true' />
-                                  </Button>
-                                }
-                              />
+                                  </Button></DropdownMenuTrigger>
                               <DropdownMenuContent align='end' className='w-35'>
                                 <DropdownMenuItem onClick={() => header.column.pin('left')}>
                                   <ArrowLeftFromLineIcon size={16} className='opacity-60' aria-hidden='true' />

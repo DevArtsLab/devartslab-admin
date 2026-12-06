@@ -78,40 +78,40 @@ export const MailDisplayContent = ({ email }: { email: Email }) => {
         <div className='hidden items-center lg:flex'>
           {(email.status === 'inbox' || email.status === 'sent' || email.status === 'drafts') && (
             <Tooltip>
-              <TooltipTrigger render={<Button variant='ghost' size='icon' title='Archive' />}>
+              <TooltipTrigger asChild><Button variant='ghost' size='icon' title='Archive' >
                 <Archive className='size-4' />
                 <span className='sr-only'>Archive</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Archive</TooltipContent>
             </Tooltip>
           )}
 
           {email.status === 'inbox' && (
             <Tooltip>
-              <TooltipTrigger render={<Button variant='ghost' size='icon' title='Move to spam' />}>
+              <TooltipTrigger asChild><Button variant='ghost' size='icon' title='Move to spam' >
                 <ShieldAlert className='size-4' />
                 <span className='sr-only'>Move to spam</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Move to spam</TooltipContent>
             </Tooltip>
           )}
 
           {email.status === 'spam' && (
             <Tooltip>
-              <TooltipTrigger render={<Button variant='ghost' size='icon' title='Not spam' />}>
+              <TooltipTrigger asChild><Button variant='ghost' size='icon' title='Not spam' >
                 <ShieldCheck className='size-4' />
                 <span className='sr-only'>Not spam</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Not spam</TooltipContent>
             </Tooltip>
           )}
 
           {(email.status === 'trash' || email.status === 'archive') && (
             <Tooltip>
-              <TooltipTrigger render={<Button variant='ghost' size='icon' title='Restore to inbox' />}>
+              <TooltipTrigger asChild><Button variant='ghost' size='icon' title='Restore to inbox' >
                 <Inbox className='size-4' />
                 <span className='sr-only'>Restore to inbox</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Restore to inbox</TooltipContent>
             </Tooltip>
           )}
@@ -122,10 +122,10 @@ export const MailDisplayContent = ({ email }: { email: Email }) => {
             email.status === 'spam' ||
             email.status === 'archive') && (
             <Tooltip>
-              <TooltipTrigger render={<Button variant='ghost' size='icon' title='Move to trash' />}>
+              <TooltipTrigger asChild><Button variant='ghost' size='icon' title='Move to trash' >
                 <Trash2 className='size-4' />
                 <span className='sr-only'>Move to trash</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Move to trash</TooltipContent>
             </Tooltip>
           )}
@@ -133,18 +133,16 @@ export const MailDisplayContent = ({ email }: { email: Email }) => {
           {(email.status === 'spam' || email.status === 'trash') && (
             <Tooltip>
               <TooltipTrigger
-                render={
-                  <Button
+                asChild
+              ><Button
                     variant='ghost'
                     size='icon'
                     title='Delete permanently'
                     className='text-destructive hover:text-destructive'
-                  />
-                }
-              >
+                  >
                 <Trash2 className='size-4' />
                 <span className='sr-only'>Delete permanently</span>
-              </TooltipTrigger>
+              </Button></TooltipTrigger>
               <TooltipContent>Delete permanently</TooltipContent>
             </Tooltip>
           )}
@@ -155,10 +153,10 @@ export const MailDisplayContent = ({ email }: { email: Email }) => {
         <Separator orientation='vertical' className='hidden h-6 data-vertical:self-center lg:block' />
         <div className='hidden min-w-0 flex-1 items-center gap-2 lg:flex'>
           <Tooltip>
-            <TooltipTrigger render={<Button variant='ghost' size='icon' title={email.isStarred ? 'Unstar' : 'Star'} />}>
+            <TooltipTrigger asChild><Button variant='ghost' size='icon' title={email.isStarred ? 'Unstar' : 'Star'} >
               <StarIcon className={cn('size-4', email.isStarred && 'fill-primary text-primary')} />
               <span className='sr-only'>{email.isStarred ? 'Unstar' : 'Star'}</span>
-            </TooltipTrigger>
+            </Button></TooltipTrigger>
             <TooltipContent>{email.isStarred ? 'Unstar' : 'Star'}</TooltipContent>
           </Tooltip>
           {email.labels.length > 0 && (
@@ -179,32 +177,32 @@ export const MailDisplayContent = ({ email }: { email: Email }) => {
 
         <div className='flex shrink-0 items-center gap-0.5'>
           <Tooltip>
-            <TooltipTrigger render={<Button variant='ghost' size='icon' disabled={isSent} />}>
+            <TooltipTrigger asChild><Button variant='ghost' size='icon' disabled={isSent} >
               <Reply className='size-4' />
               <span className='sr-only'>Reply</span>
-            </TooltipTrigger>
+            </Button></TooltipTrigger>
             <TooltipContent>Reply</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger render={<Button variant='ghost' size='icon' disabled={!email} />}>
+            <TooltipTrigger asChild><Button variant='ghost' size='icon' disabled={!email} >
               <ReplyAll className='size-4' />
               <span className='sr-only'>Reply all</span>
-            </TooltipTrigger>
+            </Button></TooltipTrigger>
             <TooltipContent>Reply all</TooltipContent>
           </Tooltip>
           <Tooltip>
-            <TooltipTrigger render={<Button variant='ghost' size='icon' disabled={!email} />}>
+            <TooltipTrigger asChild><Button variant='ghost' size='icon' disabled={!email} >
               <Forward className='size-4' />
               <span className='sr-only'>Forward</span>
-            </TooltipTrigger>
+            </Button></TooltipTrigger>
             <TooltipContent>Forward</TooltipContent>
           </Tooltip>
           <Separator orientation='vertical' className='mx-1 h-6 data-vertical:self-center' />
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant='ghost' size='icon' />}>
+            <DropdownMenuTrigger asChild><Button variant='ghost' size='icon' >
               <MoreVertical className='size-4' />
               <span className='sr-only'>More</span>
-            </DropdownMenuTrigger>
+            </Button></DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               <DropdownMenuItem>{email.isRead ? 'Mark as unread' : 'Mark as read'}</DropdownMenuItem>
               <DropdownMenuItem>{email.isStarred ? 'Unstar thread' : 'Star thread'}</DropdownMenuItem>

@@ -62,8 +62,8 @@ const MailNav = ({
             return (
               <Tooltip key={statusItem.id}>
                 <TooltipTrigger
-                  render={
-                    <Button
+                  asChild
+                ><Button
                       variant='ghost'
                       className={cn(
                         'justify-start gap-2.5 px-3',
@@ -72,15 +72,13 @@ const MailNav = ({
                           : 'text-foreground/80 hover:bg-muted/60'
                       )}
                       onClick={() => onStatusChange(statusItem.id)}
-                    />
-                  }
-                >
+                    >
                   <StatusIcon className='size-4 shrink-0 opacity-70' />
                   {statusItem.label}
                   {statusItem.count > 0 && (
                     <span className='text-muted-foreground ml-auto text-xs tabular-nums'>{statusItem.count}</span>
                   )}
-                </TooltipTrigger>
+                </Button></TooltipTrigger>
                 <TooltipContent side='right' className='flex items-center gap-2'>
                   {statusItem.label}
                   {statusItem.count > 0 && <span className='text-primary-foreground ml-auto'>{statusItem.count}</span>}
@@ -103,8 +101,8 @@ const MailNav = ({
             return (
               <Tooltip key={labelItem.id}>
                 <TooltipTrigger
-                  render={
-                    <Button
+                  asChild
+                ><Button
                       variant='ghost'
                       className={cn(
                         'justify-start gap-2.5 px-3',
@@ -113,15 +111,13 @@ const MailNav = ({
                           : 'text-foreground/80 hover:bg-muted/60'
                       )}
                       onClick={() => onLabelChange(labelItem.id)}
-                    />
-                  }
-                >
+                    >
                   <span className={cn('size-2 shrink-0 rounded-full', labelStyle?.color)} />
                   {labelItem.label}
                   {labelItem.count > 0 && (
                     <span className='text-muted-foreground ml-auto text-xs tabular-nums'>{labelItem.count}</span>
                   )}
-                </TooltipTrigger>
+                </Button></TooltipTrigger>
                 <TooltipContent side='right' className='flex items-center gap-2'>
                   {labelItem.label}
                   {labelItem.count > 0 && <span className='text-primary-foreground ml-auto'>{labelItem.count}</span>}

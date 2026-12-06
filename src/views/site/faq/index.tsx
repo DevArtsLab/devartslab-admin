@@ -26,7 +26,7 @@ const FaqManager = () => {
         </Button>
       </CardHeader>
       <CardContent>
-        <Accordion multiple className='w-full'>
+        <Accordion type='multiple' className='w-full'>
           {faqItems.map((item, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
               <div className='flex items-center gap-3'>

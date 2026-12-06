@@ -83,11 +83,7 @@ export function MonthView({ currentDate, events, onEventSelect, onEventCreate }:
   const [openPopoverDay, setOpenPopoverDay] = useState<string | null>(null)
   const suppressCellClickRef = useRef(false)
 
-  const handleMoreEventsPopoverOpenChange = (
-    open: boolean,
-    eventDetails: { reason: string; event: Event },
-    day: Date
-  ) => {
+  const handleMoreEventsPopoverOpenChange = (open: boolean, day: Date) => {
     const dayKey = format(day, 'yyyy-MM-dd')
 
     if (open) {
@@ -97,15 +93,14 @@ export function MonthView({ currentDate, events, onEventSelect, onEventCreate }:
     }
 
     setOpenPopoverDay(null)
+  }
 
-    // Prevent the dismiss click from reaching the day cell underneath (opens create dialog)
-    if (eventDetails.reason === 'outside-press') {
-      eventDetails.event.preventDefault()
-      suppressCellClickRef.current = true
-      window.setTimeout(() => {
-        suppressCellClickRef.current = false
-      }, 0)
-    }
+  // Prevent the dismiss click from reaching the day cell underneath (opens create dialog)
+  const suppressOutsideDismissClick = () => {
+    suppressCellClickRef.current = true
+    window.setTimeout(() => {
+      suppressCellClickRef.current = false
+    }, 0)
   }
 
   const handleCellClick = (day: Date, event: React.MouseEvent<HTMLDivElement>) => {
@@ -238,25 +233,22 @@ export function MonthView({ currentDate, events, onEventSelect, onEventCreate }:
                         <Popover
                           modal
                           open={openPopoverDay === format(day, 'yyyy-MM-dd')}
-                          onOpenChange={(open, eventDetails) =>
-                            handleMoreEventsPopoverOpenChange(open, eventDetails, day)
-                          }
+                          onOpenChange={open => handleMoreEventsPopoverOpenChange(open, day)}
                         >
                           <PopoverTrigger
-                            render={
-                              <button
+                            asChild
+                          ><button
                                 className='focus-visible:border-ring focus-visible:ring-ring/50 text-muted-foreground hover:text-foreground hover:bg-muted/50 mt-[var(--event-gap)] flex h-[var(--event-height)] w-full items-center overflow-hidden px-1 text-left text-[10px] backdrop-blur-md transition outline-none select-none focus-visible:ring-[3px] sm:px-2 sm:text-xs'
                                 onClick={e => e.stopPropagation()}
-                              />
-                            }
-                          >
+                              >
                             <span>
                               + {remainingCount} <span className='max-sm:sr-only'>more</span>
                             </span>
-                          </PopoverTrigger>
+                          </button></PopoverTrigger>
                           <PopoverContent
                             align='center'
                             className='max-w-52 p-3'
+                            onPointerDownOutside={suppressOutsideDismissClick}
                             style={
                               {
                                 '--event-height': `${EventHeight}px`

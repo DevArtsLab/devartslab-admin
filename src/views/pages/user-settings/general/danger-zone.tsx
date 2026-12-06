@@ -33,16 +33,14 @@ const DangerZone = () => {
               </div>
               <Dialog>
                 <DialogTrigger
-                  render={
-                    <Button
+                  asChild
+                ><Button
                       variant='outline'
                       className='border-destructive! text-destructive! hover:bg-destructive/10! focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 max-lg:w-full'
-                    />
-                  }
-                >
+                    >
                   <Trash2Icon />
                   Delete
-                </DialogTrigger>
+                </Button></DialogTrigger>
                 <DialogContent className='sm:max-w-md'>
                   <DialogHeader className='space-y-2'>
                     <DialogTitle>Delete account</DialogTitle>
@@ -51,8 +49,8 @@ const DangerZone = () => {
                     </div>
                   </DialogHeader>
                   <div className='flex flex-col-reverse gap-4 sm:flex-row sm:justify-end'>
-                    <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
-                    <DialogClose render={<Button variant='destructive' />}>Delete</DialogClose>
+                    <DialogClose asChild><Button variant='outline' >Cancel</Button></DialogClose>
+                    <DialogClose asChild><Button variant='destructive' >Delete</Button></DialogClose>
                   </div>
                 </DialogContent>
               </Dialog>

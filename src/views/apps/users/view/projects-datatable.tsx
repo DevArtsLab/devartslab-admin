@@ -172,8 +172,7 @@ export function ProjectsDatatable({
             <TableRow className='h-17 border-t'>
               <TableHead className='text-muted-foreground w-12.5 pl-4'>
                 <Checkbox
-                  checked={allSelected}
-                  indeterminate={someSelected}
+                  checked={someSelected ? "indeterminate" : allSelected}
                   onCheckedChange={value => handleSelectAll(!!value)}
                   aria-label='Select all projects'
                 />
@@ -235,10 +234,10 @@ export function ProjectsDatatable({
                   </TableCell>
                   <TableCell className='px-4 text-right'>
                     <DropdownMenu>
-                      <DropdownMenuTrigger render={<Button variant='ghost' size='icon' aria-label='Project actions' />}>
+                      <DropdownMenuTrigger asChild><Button variant='ghost' size='icon' aria-label='Project actions' >
                         <EllipsisVerticalIcon />
                         <span className='sr-only'>Menu</span>
-                      </DropdownMenuTrigger>
+                      </Button></DropdownMenuTrigger>
                       <DropdownMenuContent align='end'>
                         <DropdownMenuGroup>
                           <DropdownMenuItem>View</DropdownMenuItem>

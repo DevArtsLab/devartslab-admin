@@ -31,11 +31,11 @@ function ConnectionsCard() {
           <div className='absolute top-4 right-4 z-10'>
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={<Button variant='ghost' size='icon' className='text-muted-foreground size-8 rounded-full' />}
-              >
+                asChild
+              ><Button variant='ghost' size='icon' className='text-muted-foreground size-8 rounded-full' >
                 <EllipsisVerticalIcon className='size-4' />
                 <span className='sr-only'>Open {connection.name} actions</span>
-              </DropdownMenuTrigger>
+              </Button></DropdownMenuTrigger>
               <DropdownMenuContent align='end' className='w-44'>
                 <DropdownMenuGroup>
                   {connectionCardActions.map(action => (

@@ -254,9 +254,9 @@ export default TransactionDatatable
 function RowActions() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button size='icon' variant='ghost' aria-label='Edit item' />}>
+      <DropdownMenuTrigger asChild><Button size='icon' variant='ghost' aria-label='Edit item' >
         <EllipsisVerticalIcon className='size-5' aria-hidden='true' />
-      </DropdownMenuTrigger>
+      </Button></DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         <DropdownMenuGroup>
           <DropdownMenuItem>

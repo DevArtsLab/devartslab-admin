@@ -199,7 +199,7 @@ export function AddEditUserSheet({ mode, user, onClose, onAdd, onEdit }: AddEdit
                     <SelectTrigger id='country' className='w-full'>
                       <SelectValue placeholder='Select country' />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent position='popper'>
                       <SelectGroup>
                         {COUNTRIES.map(country => (
                           <SelectItem key={country} value={country}>
@@ -224,7 +224,7 @@ export function AddEditUserSheet({ mode, user, onClose, onAdd, onEdit }: AddEdit
                     <SelectTrigger id='role' className='w-full'>
                       <SelectValue placeholder='Select role' />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent position='popper'>
                       <SelectGroup>
                         {ROLES.map(role => (
                           <SelectItem key={role} value={role}>
@@ -249,7 +249,7 @@ export function AddEditUserSheet({ mode, user, onClose, onAdd, onEdit }: AddEdit
                     <SelectTrigger id='plan' className='w-full'>
                       <SelectValue placeholder='Select plan' />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent position='popper'>
                       <SelectGroup>
                         {PLANS.map(plan => (
                           <SelectItem key={plan} value={plan}>
@@ -274,7 +274,7 @@ export function AddEditUserSheet({ mode, user, onClose, onAdd, onEdit }: AddEdit
                     <SelectTrigger id='status' className='w-full'>
                       <SelectValue placeholder='Select status' />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger={false}>
+                    <SelectContent position='popper'>
                       <SelectGroup>
                         {STATUSES.map(status => (
                           <SelectItem key={status} value={status}>

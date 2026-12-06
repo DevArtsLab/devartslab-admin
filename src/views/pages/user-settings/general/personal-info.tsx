@@ -178,22 +178,9 @@ const PersonalInfo = () => {
             </div>
             <div className='flex flex-col items-start gap-2'>
               <Label htmlFor='country'>Country</Label>
-              <Select defaultValue='1' required items={countries}>
+              <Select defaultValue='1' required>
                 <SelectTrigger id='country' className='w-full'>
-                  <SelectValue placeholder='Select Country'>
-                    {(value: string) => {
-                      const country = countries.find(c => c.value === value)
-
-                      return country ? (
-                        <span className='flex items-center gap-2'>
-                          <img src={country.flag} alt={`${country.label} flag`} className='h-4 w-5 shrink-0' />
-                          <span className='truncate'>{country.label}</span>
-                        </span>
-                      ) : (
-                        <span>Select Country</span>
-                      )
-                    }}
-                  </SelectValue>
+                  <SelectValue placeholder='Select Country' />
                 </SelectTrigger>
                 <SelectContent className='max-h-100'>
                   <SelectGroup>

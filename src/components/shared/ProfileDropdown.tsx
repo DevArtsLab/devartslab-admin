@@ -28,14 +28,14 @@ const ProfileDropdown = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant='ghost' size='icon' className='relative rounded-full hover:bg-transparent' />}
-      >
+        asChild
+      ><Button variant='ghost' size='icon' className='relative rounded-full hover:bg-transparent' >
         <Avatar>
           <AvatarImage src={STATIC_USER.imageUrl} alt={STATIC_USER.fullName} />
           <AvatarFallback>{STATIC_USER.initials}</AvatarFallback>
         </Avatar>
         <span className='ring-card absolute right-0 bottom-0 block size-2 rounded-full bg-green-600 ring-2' />
-      </DropdownMenuTrigger>
+      </Button></DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-60'>
         <DropdownMenuGroup>
           <DropdownMenuLabel className='flex items-center gap-4 px-2 py-2.5 font-normal'>
@@ -56,23 +56,23 @@ const ProfileDropdown = () => {
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem render={<Link href='/pages/user-profile?view=profile' />}>
+          <DropdownMenuItem asChild><Link href='/pages/user-profile?view=profile' >
             <UserIcon />
             <span>My Account</span>
-          </DropdownMenuItem>
-          <DropdownMenuItem render={<Link href='/pages/user-settings?setting=general' />}>
+          </Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link href='/pages/user-settings?setting=general' >
             <SettingsIcon />
             <span>Settings</span>
-          </DropdownMenuItem>
+          </Link></DropdownMenuItem>
         </DropdownMenuGroup>
 
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
-          <DropdownMenuItem variant='destructive' render={<Link href='/pages/auth/login' />}>
+          <DropdownMenuItem variant='destructive' asChild><Link href='/pages/auth/login' >
             <LogOutIcon />
             <span>Sign out</span>
-          </DropdownMenuItem>
+          </Link></DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

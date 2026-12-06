@@ -69,13 +69,11 @@ const Header = ({ navigationData, className }: HeaderProps) => {
           <ModeToggle />
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={
-                <Button variant='outline' size='icon' className='md:hidden'>
+              asChild
+            ><Button variant='outline' size='icon' className='md:hidden'>
                   <MenuIcon />
                   <span className='sr-only'>Menu</span>
-                </Button>
-              }
-            />
+                </Button></DropdownMenuTrigger>
             <DropdownMenuContent className='w-56' align='end'>
               <DropdownMenuGroup>
                 {navigationData.map((item, index) => (

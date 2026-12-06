@@ -41,12 +41,11 @@ const ResetPassword = () => {
           <Button
             variant='ghost'
             className='group w-full'
-            render={<Link href='/pages/auth/login' />}
-            nativeButton={false}
-          >
+            asChild
+          ><Link href='/pages/auth/login' >
             <ChevronLeftIcon className='size-5 transition-transform duration-200 group-hover:-translate-x-0.5' />
             Back to login
-          </Button>
+          </Link></Button>
         </CardContent>
       </Card>
     </div>

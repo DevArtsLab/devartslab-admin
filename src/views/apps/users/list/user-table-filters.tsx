@@ -9,9 +9,6 @@ const ROLES: UserRole[] = ['Admin', 'Editor', 'Subscriber', 'Maintainer', 'Guest
 const PLANS: UserPlan[] = ['Basic', 'Team', 'Enterprise']
 const STATUSES: UserStatus[] = ['Active', 'Pending', 'Suspended', 'Inactive']
 
-const ROLE_ITEMS = [{ label: 'All', value: 'all' }, ...ROLES.map(role => ({ label: role, value: role }))]
-const PLAN_ITEMS = [{ label: 'All', value: 'all' }, ...PLANS.map(plan => ({ label: plan, value: plan }))]
-const STATUS_ITEMS = [{ label: 'All', value: 'all' }, ...STATUSES.map(status => ({ label: status, value: status }))]
 
 export interface UserTableFiltersProps {
   filters: UserFilters
@@ -25,9 +22,8 @@ export function UserTableFilters({ filters, onFilterChange }: UserTableFiltersPr
         <div className='flex w-full flex-col gap-2'>
           <Label htmlFor='filter-role'>Select Role</Label>
           <Select
-            items={ROLE_ITEMS}
             value={filters.role}
-            onValueChange={(value: string | null) => {
+            onValueChange={(value: string) => {
               if (value) {
                 onFilterChange({ role: value as UserFilters['role'] })
               }
@@ -52,9 +48,8 @@ export function UserTableFilters({ filters, onFilterChange }: UserTableFiltersPr
         <div className='flex w-full flex-col gap-2'>
           <Label htmlFor='filter-plan'>Select Plan</Label>
           <Select
-            items={PLAN_ITEMS}
             value={filters.plan}
-            onValueChange={(value: string | null) => {
+            onValueChange={(value: string) => {
               if (value) {
                 onFilterChange({ plan: value as UserFilters['plan'] })
               }
@@ -79,9 +74,8 @@ export function UserTableFilters({ filters, onFilterChange }: UserTableFiltersPr
         <div className='flex w-full flex-col gap-2'>
           <Label htmlFor='filter-status'>Select Status</Label>
           <Select
-            items={STATUS_ITEMS}
             value={filters.status}
-            onValueChange={(value: string | null) => {
+            onValueChange={(value: string) => {
               if (value) {
                 onFilterChange({ status: value as UserFilters['status'] })
               }

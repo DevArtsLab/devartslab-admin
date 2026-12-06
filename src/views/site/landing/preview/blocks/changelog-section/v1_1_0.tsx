@@ -28,7 +28,7 @@ function v1_1_0() {
             consistent visuals across all environments. Tokens for colors, spacing, typography, and more are now fully
             type-safe and easily customizable, ensuring that your design system can grow alongside your projects.{' '}
           </p>
-          <Button nativeButton={false} render={<Link href='#'>Read More</Link>} />
+          <Button asChild ><Link href='#'>Read More</Link></Button>
           <Accordion data={accordionDataV1_1_0} />
         </div>
       </TimelineItem>

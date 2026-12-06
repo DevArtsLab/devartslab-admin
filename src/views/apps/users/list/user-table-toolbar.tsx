@@ -16,10 +16,6 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100]
 
-const ROWS_PER_PAGE_ITEMS = ROWS_PER_PAGE_OPTIONS.map(option => ({
-  label: String(option),
-  value: String(option)
-}))
 
 export interface UserTableToolbarProps {
   search: string
@@ -55,9 +51,8 @@ export function UserTableToolbar({ search, rowsPerPage, onSearch, onRowsPerPageC
             Show
           </Label>
           <Select
-            items={ROWS_PER_PAGE_ITEMS}
             value={String(rowsPerPage)}
-            onValueChange={(value: string | null) => {
+            onValueChange={(value: string) => {
               if (value) {
                 onRowsPerPageChange(Number(value))
               }
@@ -80,13 +75,11 @@ export function UserTableToolbar({ search, rowsPerPage, onSearch, onRowsPerPageC
 
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={
-              <Button className='bg-primary/10 text-primary hover:bg-primary/20 focus-visible:ring-primary/20 dark:focus-visible:ring-primary/40' />
-            }
-          >
+            asChild
+          ><Button className='bg-primary/10 text-primary hover:bg-primary/20 focus-visible:ring-primary/20 dark:focus-visible:ring-primary/40' >
             <UploadIcon />
             <span className='max-lg:hidden'>Export</span>
-          </DropdownMenuTrigger>
+          </Button></DropdownMenuTrigger>
           <DropdownMenuContent align='end' className='w-auto'>
             <DropdownMenuItem>
               <FileTextIcon className='size-4' />

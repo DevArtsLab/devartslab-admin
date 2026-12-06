@@ -114,17 +114,15 @@ const ConnectedAccount = () => {
           {/* Add App Button + Modal */}
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger
-              render={
-                <Button
+              asChild
+            ><Button
                   variant='outline'
                   className='bg-background h-9 gap-2 rounded-md px-3'
                   onClick={() => setIsDialogOpen(true)}
-                />
-              }
-            >
+                >
               <PlusIcon className='size-4' />
               Add App
-            </DialogTrigger>
+            </Button></DialogTrigger>
 
             <DialogContent>
               <DialogHeader>

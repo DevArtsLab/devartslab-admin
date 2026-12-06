@@ -20,7 +20,7 @@ const CTASection = () => {
               </p>
             </div>
             <div>
-              <Button size='lg' variant='secondary' nativeButton={false} className='shrink-0 rounded-lg text-base has-[>svg]:px-6' render={<Link href='#' className='inline-flex items-center gap-2'>View Docs<ArrowRightIcon className='size-5' /></Link>} />
+              <Button size='lg' variant='secondary' className='shrink-0 rounded-lg text-base has-[>svg]:px-6' asChild ><Link href='#' className='inline-flex items-center gap-2'>View Docs<ArrowRightIcon className='size-5' /></Link></Button>
             </div>
           </CardContent>
         </Card>

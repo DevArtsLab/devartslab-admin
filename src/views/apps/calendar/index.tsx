@@ -170,7 +170,7 @@ export function EventCalendar({ className, initialView = 'month' }: EventCalenda
           </div>
           <div className='flex items-center gap-2'>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant='outline' className='max-sm:h-8!' />}>
+              <DropdownMenuTrigger asChild><Button variant='outline' className='max-sm:h-8!' >
                 <span>
                   <span className='sm:hidden' aria-hidden='true'>
                     {view.charAt(0).toUpperCase()}
@@ -178,7 +178,7 @@ export function EventCalendar({ className, initialView = 'month' }: EventCalenda
                   <span className='max-sm:sr-only'>{view.charAt(0).toUpperCase() + view.slice(1)}</span>
                 </span>
                 <ChevronDownIcon className='-me-1 opacity-60' size={16} aria-hidden='true' />
-              </DropdownMenuTrigger>
+              </Button></DropdownMenuTrigger>
               <DropdownMenuContent align='end' className='min-w-32'>
                 <DropdownMenuItem onClick={() => setView('month')}>
                   Month <DropdownMenuShortcut>M</DropdownMenuShortcut>

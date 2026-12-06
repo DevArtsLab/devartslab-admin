@@ -17,7 +17,7 @@ const FAQ = ({ faqItems }: { faqItems: FAQs }) => {
           </p>
         </div>
 
-        <Accordion className='w-full' defaultValue={['item-1']}>
+        <Accordion type='multiple' className='w-full' defaultValue={['item-1']}>
           {faqItems.map((item, index) => (
             <AccordionItem key={index} value={`item-${index + 1}`}>
               <AccordionTrigger className='text-lg'>{item.question}</AccordionTrigger>

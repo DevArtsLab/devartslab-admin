@@ -82,36 +82,33 @@ function UserRowActions({ user }: { user: AppUser }) {
     <div className='flex items-center gap-1'>
       <Tooltip>
         <TooltipTrigger
-          render={
-            <Button
+          asChild
+        ><Button
               variant='ghost'
               size='icon'
               aria-label='View user'
-              render={<Link href='/apps/users/view' />}
-              nativeButton={false}
-            />
-          }
-        >
+              asChild
+            ><Link href='/apps/users/view' >
           <EyeIcon className='size-4.5' />
-        </TooltipTrigger>
+        </Link></Button></TooltipTrigger>
         <TooltipContent>
           <p>View</p>
         </TooltipContent>
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger render={<Button variant='ghost' size='icon' aria-label='Delete user' />}>
+        <TooltipTrigger asChild><Button variant='ghost' size='icon' aria-label='Delete user' >
           <Trash2Icon className='size-4.5' />
-        </TooltipTrigger>
+        </Button></TooltipTrigger>
         <TooltipContent>
           <p>Delete</p>
         </TooltipContent>
       </Tooltip>
 
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button size='icon' variant='ghost' aria-label='Open actions' />}>
+        <DropdownMenuTrigger asChild><Button size='icon' variant='ghost' aria-label='Open actions' >
           <EllipsisVerticalIcon className='size-4.5' aria-hidden='true' />
-        </DropdownMenuTrigger>
+        </Button></DropdownMenuTrigger>
         <DropdownMenuContent align='end'>
           <DropdownMenuGroup>
             <DropdownMenuItem>

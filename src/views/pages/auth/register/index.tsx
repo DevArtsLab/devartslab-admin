@@ -48,9 +48,9 @@ const Register = () => {
               <Separator className='flex-1' />
             </div>
 
-            <Button variant='ghost' className='w-full' render={<Link href='#' />} nativeButton={false}>
+            <Button variant='ghost' className='w-full' asChild><Link href='#' >
               Sign in with google
-            </Button>
+            </Link></Button>
           </div>
         </CardContent>
       </Card>

@@ -182,8 +182,8 @@ const FlyoutMenuLink = ({
       "justify-between gap-2",
       isActive && "bg-primary/10 text-accent-foreground font-medium",
     )}
-    render={<Link href={item.href} target={item.target} />}
-  >
+    asChild
+  ><Link href={item.href} target={item.target} >
     <span className="truncate">{item.label}</span>
     <div className="flex items-center gap-2">
       {item.badge && (
@@ -200,7 +200,7 @@ const FlyoutMenuLink = ({
         <SquareArrowOutUpRightIcon className="ml-auto size-3.5 shrink-0 opacity-50" />
       )}
     </div>
-  </DropdownMenuItem>
+  </Link></DropdownMenuItem>
 );
 
 // Icon-mode stand-in for a collapsible menu item. The rail is too narrow to show the
@@ -225,17 +225,15 @@ const FlyoutMenuItem = ({
     <SidebarMenuItem>
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={
-            <SidebarMenuButton
+          asChild
+        ><SidebarMenuButton
               isActive={isChildActive}
               className="data-active:bg-primary/5!"
-            />
-          }
-        >
+            >
           {Tag && <Tag />}
           <span className="min-w-0 flex-1 truncate">{item.label}</span>
           <ChevronRightIcon className="ml-auto" />
-        </DropdownMenuTrigger>
+        </SidebarMenuButton></DropdownMenuTrigger>
         <DropdownMenuContent
           side="right"
           align="start"
@@ -375,14 +373,12 @@ const SidebarGroupedMenuItems = ({
               >
                 <SidebarMenuItem>
                   <CollapsibleTrigger
-                    render={
-                      <SidebarMenuButton
+                    asChild
+                  ><SidebarMenuButton
                         tooltip={item.label}
                         isActive={isChildActive}
                         className="data-active:bg-primary/5!"
-                      />
-                    }
-                  >
+                      >
                     {Tag && <Tag />}
                     <span
                       className={cn("min-w-0 flex-1 truncate", item.badge && "pr-14")}
@@ -400,7 +396,7 @@ const SidebarGroupedMenuItems = ({
                       </SidebarMenuBadge>
                     )}
                     <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
-                  </CollapsibleTrigger>
+                  </SidebarMenuButton></CollapsibleTrigger>
                   <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-all duration-200 data-ending-style:h-0 data-starting-style:h-0">
                     <SidebarMenuSub>
                       {item.childItems.map((subItem) =>
@@ -415,9 +411,8 @@ const SidebarGroupedMenuItems = ({
                           >
                             <SidebarMenuSubItem>
                               <CollapsibleTrigger
-                                nativeButton={false}
-                                render={
-                                  <SidebarMenuSubButton
+                                asChild
+                              ><SidebarMenuSubButton
                                     className="data-active:bg-primary/10! justify-between"
                                     isActive={subItem.childItems.some((leaf) =>
                                       isLinkActive(
@@ -427,28 +422,24 @@ const SidebarGroupedMenuItems = ({
                                         searchParams,
                                       ),
                                     )}
-                                  />
-                                }
-                              >
+                                  >
                                 {subItem.label}
                                 <ChevronRightIcon className="ml-auto shrink-0 transition-transform duration-200 group-data-open/subcollapsible:rotate-90" />
-                              </CollapsibleTrigger>
+                              </SidebarMenuSubButton></CollapsibleTrigger>
                               <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-all duration-200 data-ending-style:h-0 data-starting-style:h-0">
                                 <SidebarMenuSub className="mx-0">
                                   {subItem.childItems.map((leaf) => (
                                     <SidebarMenuSubItem key={leaf.label}>
                                       <SidebarMenuSubButton
                                         className="data-active:bg-primary/10! justify-between"
-                                        render={
-                                          <Link href={leaf.href} target={leaf.target} />
-                                        }
+                                        asChild
                                         isActive={isLinkActive(
                                           leaf.href,
                                           leaf.activePath,
                                           pathname,
                                           searchParams,
                                         )}
-                                      >
+                                      ><Link href={leaf.href} target={leaf.target} >
                                         <span
                                           className={cn(
                                             "min-w-0 flex-1 truncate",
@@ -479,7 +470,7 @@ const SidebarGroupedMenuItems = ({
                                         {isExternalLink(leaf.href) && (
                                           <SquareArrowOutUpRightIcon className="ml-auto size-3.5! shrink-0 opacity-50" />
                                         )}
-                                      </SidebarMenuSubButton>
+                                      </Link></SidebarMenuSubButton>
                                     </SidebarMenuSubItem>
                                   ))}
                                 </SidebarMenuSub>
@@ -490,16 +481,14 @@ const SidebarGroupedMenuItems = ({
                           <SidebarMenuSubItem key={subItem.label}>
                             <SidebarMenuSubButton
                               className="data-active:bg-primary/10! justify-between"
-                              render={
-                                <Link href={subItem.href} target={subItem.target} />
-                              }
+                              asChild
                               isActive={isLinkActive(
                                 subItem.href,
                                 subItem.activePath,
                                 pathname,
                                 searchParams,
                               )}
-                            >
+                            ><Link href={subItem.href} target={subItem.target} >
                               <span
                                 className={cn(
                                   "min-w-0 flex-1 truncate",
@@ -530,7 +519,7 @@ const SidebarGroupedMenuItems = ({
                               {isExternalLink(subItem.href) && (
                                 <SquareArrowOutUpRightIcon className="ml-auto size-3.5! shrink-0 opacity-50" />
                               )}
-                            </SidebarMenuSubButton>
+                            </Link></SidebarMenuSubButton>
                           </SidebarMenuSubItem>
                         ),
                       )}
@@ -542,10 +531,10 @@ const SidebarGroupedMenuItems = ({
               <SidebarMenuItem key={item.label}>
                 <SidebarMenuButton
                   tooltip={item.label}
-                  render={<Link href={item.href} target={item.target} />}
+                  asChild
                   isActive={pathname === item.href}
                   className="data-active:bg-primary/10!"
-                >
+                ><Link href={item.href} target={item.target} >
                   {Tag && <Tag />}
                   <span
                     className={cn(
@@ -571,7 +560,7 @@ const SidebarGroupedMenuItems = ({
                   {isExternalLink(item.href) && (
                     <SquareArrowOutUpRightIcon className="ml-auto size-3.5! shrink-0 opacity-50" />
                   )}
-                </SidebarMenuButton>
+                </Link></SidebarMenuButton>
               </SidebarMenuItem>
             );
           })}
@@ -664,8 +653,8 @@ const SidebarLayout = () => {
             <SidebarMenuButton
               size="lg"
               className="gap-2.5 bg-transparent! [&>svg]:size-8"
-              render={<Link href={`${themeConfig.homePageUrl}`} />}
-            >
+              asChild
+            ><Link href={`${themeConfig.homePageUrl}`} >
               <LogoSvg className="[&_rect]:fill-sidebar [&_rect:first-child]:fill-primary" />
               <div className="flex flex-col items-start">
                 <span className="text-lg font-semibold text-nowrap">
@@ -675,7 +664,7 @@ const SidebarLayout = () => {
                   Dashboard Template
                 </span>
               </div>
-            </SidebarMenuButton>
+            </Link></SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
