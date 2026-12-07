@@ -8,6 +8,15 @@ import Link from '@/lib/next'
 
 // Third-party Imports
 import type { ColumnDef } from '@tanstack/react-table'
+import {
+  columnFilteringFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  tableFeatures
+} from '@tanstack/react-table'
 import { format } from 'date-fns'
 import {
   BrushIcon,
@@ -81,34 +90,35 @@ function UserRowActions({ user }: { user: AppUser }) {
   return (
     <div className='flex items-center gap-1'>
       <Tooltip>
-        <TooltipTrigger
-          asChild
-        ><Button
-              variant='ghost'
-              size='icon'
-              aria-label='View user'
-              asChild
-            ><Link href='/apps/users/view' >
-          <EyeIcon className='size-4.5' />
-        </Link></Button></TooltipTrigger>
+        <TooltipTrigger asChild>
+          <Button variant='ghost' size='icon' aria-label='View user' asChild>
+            <Link href='/apps/users/view'>
+              <EyeIcon className='size-4.5' />
+            </Link>
+          </Button>
+        </TooltipTrigger>
         <TooltipContent>
           <p>View</p>
         </TooltipContent>
       </Tooltip>
 
       <Tooltip>
-        <TooltipTrigger asChild><Button variant='ghost' size='icon' aria-label='Delete user' >
-          <Trash2Icon className='size-4.5' />
-        </Button></TooltipTrigger>
+        <TooltipTrigger asChild>
+          <Button variant='ghost' size='icon' aria-label='Delete user'>
+            <Trash2Icon className='size-4.5' />
+          </Button>
+        </TooltipTrigger>
         <TooltipContent>
           <p>Delete</p>
         </TooltipContent>
       </Tooltip>
 
       <DropdownMenu>
-        <DropdownMenuTrigger asChild><Button size='icon' variant='ghost' aria-label='Open actions' >
-          <EllipsisVerticalIcon className='size-4.5' aria-hidden='true' />
-        </Button></DropdownMenuTrigger>
+        <DropdownMenuTrigger asChild>
+          <Button size='icon' variant='ghost' aria-label='Open actions'>
+            <EllipsisVerticalIcon className='size-4.5' aria-hidden='true' />
+          </Button>
+        </DropdownMenuTrigger>
         <DropdownMenuContent align='end'>
           <DropdownMenuGroup>
             <DropdownMenuItem>
@@ -140,7 +150,16 @@ function UserRowActions({ user }: { user: AppUser }) {
   )
 }
 
-export const userTableColumns: ColumnDef<AppUser>[] = [
+export const userTableFeatures = tableFeatures({
+  columnFilteringFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature
+})
+
+export const userTableColumns: ColumnDef<typeof userTableFeatures, AppUser>[] = [
   {
     id: 'user',
     header: 'User',

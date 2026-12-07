@@ -4,12 +4,22 @@ import { useState } from 'react'
 
 import type { ColumnDef, PaginationState } from '@tanstack/react-table'
 import {
+  columnFilteringFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
+  filterFn_inNumberRange,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
+  tableFeatures,
+  useTable
 } from '@tanstack/react-table'
 
 import { ChevronLeftIcon, ChevronRightIcon, EllipsisVerticalIcon } from 'lucide-react'
@@ -40,7 +50,27 @@ export type Item = {
   paidBy: 'mastercard' | 'visa'
 }
 
-export const columns: ColumnDef<Item>[] = [
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnSizingFeature,
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns: {
+    includesString: filterFn_includesString,
+    inNumberRange: filterFn_inNumberRange
+  },
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    text: sortFn_text
+  }
+})
+
+export const columns: ColumnDef<typeof features, Item>[] = [
   {
     accessorKey: 'name',
     header: 'Customer',
@@ -109,13 +139,10 @@ const TransactionDatatable = ({ data }: { data: Item[] }) => {
   })
 
   // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
     onPaginationChange: setPagination,
     state: {
       pagination
@@ -123,7 +150,7 @@ const TransactionDatatable = ({ data }: { data: Item[] }) => {
   })
 
   const { pages, showLeftEllipsis, showRightEllipsis } = usePagination({
-    currentPage: table.getState().pagination.pageIndex + 1,
+    currentPage: table.state.pagination.pageIndex + 1,
     totalPages: table.getPageCount(),
     paginationItemsToDisplay: 2
   })
@@ -171,11 +198,10 @@ const TransactionDatatable = ({ data }: { data: Item[] }) => {
         <p className='text-muted-foreground text-sm whitespace-nowrap' aria-live='polite'>
           Showing{' '}
           <span>
-            {table.getState().pagination.pageIndex * table.getState().pagination.pageSize + 1} to{' '}
+            {table.state.pagination.pageIndex * table.state.pagination.pageSize + 1} to{' '}
             {Math.min(
               Math.max(
-                table.getState().pagination.pageIndex * table.getState().pagination.pageSize +
-                  table.getState().pagination.pageSize,
+                table.state.pagination.pageIndex * table.state.pagination.pageSize + table.state.pagination.pageSize,
                 0
               ),
               table.getRowCount()
@@ -207,7 +233,7 @@ const TransactionDatatable = ({ data }: { data: Item[] }) => {
               )}
 
               {pages.map(page => {
-                const isActive = page === table.getState().pagination.pageIndex + 1
+                const isActive = page === table.state.pagination.pageIndex + 1
 
                 return (
                   <PaginationItem key={page}>
@@ -254,9 +280,11 @@ export default TransactionDatatable
 function RowActions() {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild><Button size='icon' variant='ghost' aria-label='Edit item' >
-        <EllipsisVerticalIcon className='size-5' aria-hidden='true' />
-      </Button></DropdownMenuTrigger>
+      <DropdownMenuTrigger asChild>
+        <Button size='icon' variant='ghost' aria-label='Edit item'>
+          <EllipsisVerticalIcon className='size-5' aria-hidden='true' />
+        </Button>
+      </DropdownMenuTrigger>
       <DropdownMenuContent align='end'>
         <DropdownMenuGroup>
           <DropdownMenuItem>
