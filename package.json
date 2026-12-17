@@ -11,9 +11,9 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
-    "@hookform/resolvers": "^7.0.10",
+    "@hookform/resolvers": "^7.0.13",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-table": "^9.3.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -21,14 +21,14 @@
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "input-otp": "^1.5.0",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.90.0",
     "next-themes": "^0.4.6",
-    "radix-ui": "^1.8.2",
+    "radix-ui": "^1.8.4",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.2",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.92.0",
-    "react-resizable-panels": "^4.27.0",
+    "react-hook-form": "^7.93.0",
+    "react-resizable-panels": "^4.27.2",
     "recharts": "3.11.3",
     "shadcn": "^4.24.1",
     "sonner": "^2.0.8",
@@ -38,13 +38,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "packageManager": "pnpm@12.18.0",
   "pnpm": {}
