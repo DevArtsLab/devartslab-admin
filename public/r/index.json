@@ -12,8 +12,8 @@
     {
       "name": "theme-provider",
       "type": "registry:component",
-      "title": "DevArts Lab theme provider + mode toggle + app config",
-      "description": "Lab-owned ThemeProvider (light/dark/system, shared localStorage key dal-theme-mode, toggles .dark on <html>), sun/moon ModeToggle button, and configs/themeConfig.ts app config. For SSR apps add the anti-flash inline script from the vinext blueprint layout."
+      "title": "DevArts Lab theme provider + mode toggle",
+      "description": "Lab-owned ThemeProvider (light/dark/system, shared localStorage key dal-theme-mode, toggles .dark on <html>) and sun/moon ModeToggle button. App-scoped configs/themeConfig.ts comes from the project blueprint. For SSR apps add the anti-flash inline script from the vinext blueprint layout."
     }
   ]
 }
